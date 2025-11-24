@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signup – CampusConnect</title>
+
+  <link rel="stylesheet" href="auth.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="auth-container">
+  <div class="auth-card">
+
+    <h2>Create Account 🎓</h2>
+    <p class="subtitle">Join the CampusConnect community</p>
+
+    <form id="signupForm">
+
+      <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" id="signupName" required />
+      </div>
+
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="signupEmail" required />
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="signupPassword" required />
+      </div>
+
+      <div class="input-group">
+        <label>Select Interests (Optional)</label>
+        <select id="signupInterests" multiple>
+          <option value="Technical">Technical</option>
+          <option value="Cultural">Cultural</option>
+          <option value="Dance">Dance</option>
+          <option value="Sports">Sports</option>
+          <option value="Environment">Environment</option>
+          <option value="Literature">Literature</option>
+          <option value="Photography">Photography</option>
+        </select>
+        <small>Select multiple by Ctrl + Click</small>
+      </div>
+
+      <button type="submit" class="auth-btn">Create Account</button>
+
+      <p class="switch-link">
+        Already have an account? <a href="login.html">Login</a>
+      </p>
+
+    </form>
+
+  </div>
+</div>
+
+<script src="auth.js"></script>
+
+<script>
+  const form = document.getElementById("signupForm");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("signupName").value.trim();
+    const email = document.getElementById("signupEmail").value.trim();
+    const password = document.getElementById("signupPassword").value.trim();
+
+    const interestsSelect = document.getElementById("signupInterests");
+    const interests = Array.from(interestsSelect.selectedOptions).map(opt => opt.value);
+
+    try {
+      const user = auth.signupHandler({
+        name,
+        email,
+        password,
+        interests
+      });
+
+      alert("Signup Successful! Welcome " + user.name);
+
+      window.location.href = "../index.html"; // go to home
+    } 
+    catch (err) {
+      alert(err.message);
+    }
+  });
+</script>
+
+</body>
+</html>

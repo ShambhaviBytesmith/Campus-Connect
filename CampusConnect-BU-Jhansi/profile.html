@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Profile – CampusConnect</title>
+
+  <link rel="stylesheet" href="auth.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    .profile-container {
+      max-width: 650px;
+      margin: 4rem auto;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .profile-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .profile-header h2 {
+      font-size: 2rem;
+      color: #4ecdc4;
+    }
+
+    .info-box {
+      background: rgba(255,255,255,0.2);
+      padding: 1.2rem;
+      margin-bottom: 1.2rem;
+      border-radius: 15px;
+    }
+
+    .info-title {
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: #333;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 12px;
+      background: #4ecdc410;
+      border: 1px solid #4ecdc4;
+      color: #4ecdc4;
+      font-size: 13px;
+      border-radius: 50px;
+      margin: 4px;
+    }
+
+    .logout-btn {
+      margin-top: 2rem;
+      width: 100%;
+      background: #ff6b6b !important;
+    }
+
+    .edit-btn {
+      background: #4ecdc4;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      float: right;
+      margin-top: -2.2rem;
+      font-size: 14px;
+    }
+
+    .edit-section input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      margin-bottom: 1rem;
+    }
+
+    .save-btn {
+      background: #4ecdc4;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      width: 100%;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="profile-container">
+
+  <div class="profile-header">
+    <h2>Your Profile</h2>
+  </div>
+
+  <button class="edit-btn" id="editToggle">Edit</button>
+
+  <!-- PROFILE INFO -->
+  <div id="profileView">
+
+    <div class="info-box">
+      <p class="info-title">Full Name</p>
+      <p id="pName"></p>
+    </div>
+
+    <div class="info-box">
+      <p class="info-title">Email</p>
+      <p id="pEmail"></p>
+    </div>
+
+    <div class="info-box">
+      <p class="info-title">Your Interests</p>
+      <div id="pInterests"></div>
+    </div>
+
+    <div class="info-box">
+      <p class="info-title">Joined Clubs</p>
+      <div id="pClubs"></div>
+    </div>
+
+    <div class="info-box">
+      <p class="info-title">Registered Events</p>
+      <div id="pEvents"></div>
+    </div>
+
+    <button class="auth-btn logout-btn" onclick="logoutUser()">Logout</button>
+
+  </div>
+
+  <!-- EDIT MODE -->
+  <div id="editSection" class="edit-section" style="display:none;">
+    <input type="text" id="editName" placeholder="Full Name" />
+    <input type="email" id="editEmail" placeholder="Email" />
+    <select id="editInterests" multiple style="height:100px;">
+      <option value="Technical">Technical</option>
+      <option value="Cultural">Cultural</option>
+      <option value="Dance">Dance</option>
+      <option value="Sports">Sports</option>
+      <option value="Environment">Environment</option>
+      <option value="Literature">Literature</option>
+      <option value="Photography">Photography</option>
+    </select>
+
+    <button class="save-btn" onclick="saveProfile()">Save Changes</button>
+  </div>
+
+</div>
+
+<script src="auth.js"></script>
+
+<script>
+  const savedUser = JSON.parse(localStorage.getItem("currentUser"));
+  if (!savedUser) {
+    alert("Please login first");
+    window.location.href = "login.html";
+  }
+
+  // DISPLAY USER DATA
+  function loadProfile() {
+    document.getElementById("pName").textContent = savedUser.name;
+    document.getElementById("pEmail").textContent = savedUser.email;
+
+    // Interests
+    const iBox = document.getElementById("pInterests");
+    iBox.innerHTML = "";
+    if (savedUser.interests.length === 0) {
+      iBox.innerHTML = "<p>No interests selected</p>";
+    } else {
+      savedUser.interests.forEach(i => {
+        iBox.innerHTML += `<span class="pill">${i}</span>`;
+      });
+    }
+
+    // Clubs
+    const cBox = document.getElementById("pClubs");
+    cBox.innerHTML = "";
+    savedUser.joinedClubs.forEach(c => {
+      cBox.innerHTML += `<span class="pill">${c}</span>`;
+    });
+
+    // Events
+    const eBox = document.getElementById("pEvents");
+    eBox.innerHTML = "";
+    savedUser.joinedEvents.forEach(ev => {
+      eBox.innerHTML += `<span class="pill">${ev}</span>`;
+    });
+  }
+
+  loadProfile();
+
+  // Toggle edit section
+  document.getElementById("editToggle").onclick = () => {
+    document.getElementById("profileView").style.display = "none";
+    document.getElementById("editSection").style.display = "block";
+
+    // Fill form with user data
+    document.getElementById("editName").value = savedUser.name;
+    document.getElementById("editEmail").value = savedUser.email;
+
+    const select = document.getElementById("editInterests");
+    Array.from(select.options).forEach(opt => {
+      opt.selected = savedUser.interests.includes(opt.value);
+    });
+  };
+
+  // Save changes
+  function saveProfile() {
+    const newName = document.getElementById("editName").value.trim();
+    const newEmail = document.getElementById("editEmail").value.trim();
+
+    const select = document.getElementById("editInterests");
+    const newInterests = Array.from(select.selectedOptions).map(o => o.value);
+
+    const updated = {
+      ...savedUser,
+      name: newName,
+      email: newEmail,
+      interests: newInterests
+    };
+
+    auth.updateCurrentUser(updated);
+    alert("Profile updated!");
+
+    window.location.reload();
+  }
+
+  // Logout
+  function logoutUser() {
+    auth.logoutHandler();
+    window.location.href = "login.html";
+  }
+</script>
+
+</body>
+</html>

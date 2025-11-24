@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events — CampusConnect</title>
+
+  <link href="../assets/css/style.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">CampusConnect</div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../clubs/index.html">Clubs</a></li>
+      <li><a href="index.html">Events</a></li>
+
+      <li id="authSection">
+        <span id="guestLinks">
+          <a href="../auth/login.html">Login</a> |
+          <a href="../auth/signup.html">Signup</a>
+        </span>
+        <span id="userLinks" style="display:none; color:#4ecdc4; font-weight:600;">
+          <a href="../profile.html" id="userNameLink">Profile</a> |
+          <a href="#" id="logoutBtn" style="color:#ff6b6b;">Logout</a>
+        </span>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Event Listing -->
+  <section class="events-section">
+    <h1>Upcoming Events</h1>
+    <div id="eventsList" class="event-grid"></div>
+  </section>
+
+  <script src="../assets/js/auth.js"></script>
+
+  <script>
+    // Dummy Event Data
+    const events = [
+      {
+        id: "hackathon2025",
+        name: "TechNova Hackathon 2025",
+        date: "Dec 15, 2025",
+        location: "CS Dept Hall",
+        img: "../assets/img/event1.jpg",
+        desc: "24-hour hackathon organized by TechNova Club."
+      },
+      {
+        id: "dancefest",
+        name: "Dance Fest 2025",
+        date: "Jan 05, 2026",
+        location: "Main Auditorium",
+        img: "../assets/img/event2.jpg",
+        desc: "Showcase your talent on stage with Dance Club."
+      },
+      {
+        id: "sportsmeet",
+        name: "Annual Sports Meet",
+        date: "Feb 10, 2026",
+        location: "University Stadium",
+        img: "../assets/img/event3.jpg",
+        desc: "Compete in athletics, cricket, football and more."
+      }
+    ];
+
+    const eventListEl = document.getElementById("eventsList");
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+    // Render Events
+    events.forEach(ev => {
+      const isRegistered =
+        currentUser?.joinedEvents?.includes(ev.name) ?? false;
+
+      eventListEl.innerHTML += `
+        <div class="event-card">
+          <img src="${ev.img}" class="event-img" />
+          <h2>${ev.name}</h2>
+          <p><strong>Date:</strong> ${ev.date}</p>
+          <p><strong>Location:</strong> ${ev.location}</p>
+          <p>${ev.desc}</p>
+
+          <button class="btn-primary register-btn"
+            data-event="${ev.name}"
+            style="margin-top:10px; ${isRegistered ? 'background:#777;' : ''}"
+            ${isRegistered ? 'disabled' : ''}>
+            ${isRegistered ? "Registered ✓" : "Register Event"}
+          </button>
+        </div>
+      `;
+    });
+
+    // Handle Registration
+    document.querySelectorAll(".register-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const eventName = btn.dataset.event;
+
+        const result = auth.registerEventByName(eventName);
+
+        if (result) {
+          btn.innerText = "Registered ✓";
+          btn.style.background = "#777";
+          btn.disabled = true;
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

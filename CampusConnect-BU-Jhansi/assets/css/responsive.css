@@ -1,0 +1,133 @@
+/* Responsive Styles for CampusConnect */
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem 2%;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .hero {
+    padding: 2rem 2%;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .typing {
+    font-size: 2.5rem;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .btn-primary, .btn-secondary {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .spotlight {
+    padding: 3rem 2%;
+  }
+
+  .carousel {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .carousel-card {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .clubs-grid, .events-grid {
+    grid-template-columns: 1fr;
+    padding: 2rem 2%;
+  }
+
+  .club-card, .event-card {
+    padding: 1.5rem;
+  }
+
+  .search-bar {
+    width: 90%;
+  }
+
+  .page-hero {
+    padding: 6rem 2% 2rem;
+  }
+
+  .whatsapp-float {
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    font-size: 28px;
+  }
+}
+
+/* Tablet Styles */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero {
+    padding: 4rem 5%;
+  }
+
+  .typing {
+    font-size: 3.5rem;
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+  }
+
+  .clubs-grid, .events-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .carousel {
+    gap: 1.5rem;
+  }
+
+  .carousel-card {
+    min-width: 250px;
+  }
+}
+
+/* Desktop Styles */
+@media (min-width: 1025px) {
+  .hero {
+    padding: 6rem 5%;
+  }
+
+  .typing {
+    font-size: 4.5rem;
+  }
+
+  .clubs-grid, .events-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .carousel {
+    gap: 2rem;
+  }
+
+  .carousel-card {
+    min-width: 300px;
+  }
+}

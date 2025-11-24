@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusConnect — Clubs</title>
+
+  <link href="../assets/css/style.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">CampusConnect</div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a class="active" href="index.html">Clubs</a></li>
+      <li><a href="../events/index.html">Events</a></li>
+      <li id="authSection">
+        <span id="guestLinks">
+          <a href="../auth/login.html">Login</a> |
+          <a href="../auth/signup.html">Signup</a>
+        </span>
+        <span id="userLinks" style="display:none;">
+          <a href="../profile.html" id="userNameLink">Profile</a> |
+          <a href="#" id="logoutBtn" style="color:#ff6b6b;">Logout</a>
+        </span>
+      </li>
+    </ul>
+  </nav>
+
+  <header class="page-header">
+    <h1>Explore Clubs</h1>
+    <p>Find your community. Join activities that excite you.</p>
+  </header>
+
+  <section class="club-list" id="clubList"></section>
+
+  <script src="../assets/js/auth.js"></script>
+
+  <script>
+    // Static clubs (you can add more)
+    const clubs = [
+      {
+        name: "TechNova Club",
+        tag: "technology",
+        img: "../assets/img/technova.jpg",
+        desc: "Coding, hackathons, robotics & innovation.",
+        link: "club-detail.html?club=technova"
+      },
+      {
+        name: "Dance Club",
+        tag: "dance",
+        img: "../assets/img/dance.jpg",
+        desc: "Bollywood • Hip-Hop • Freestyle • Choreography.",
+        link: "club-detail.html?club=dance"
+      },
+      {
+        name: "Sports Club",
+        tag: "sports",
+        img: "../assets/img/sports.jpg",
+        desc: "Football, cricket, badminton, athletics & more.",
+        link: "club-detail.html?club=sports"
+      }
+    ];
+
+    const container = document.getElementById("clubList");
+
+    function renderClubs() {
+      container.innerHTML = "";
+
+      const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+      clubs.forEach(club => {
+        const joined = currentUser?.joinedClubs?.includes(club.name);
+
+        container.innerHTML += `
+          <div class="club-card">
+            <img src="${club.img}" alt="${club.name}">
+            <h3>${club.name}</h3>
+            <p>${club.desc}</p>
+            <a href="${club.link}" class="btn-secondary">View Details</a>
+            <button class="btn-primary join-btn"
+              data-club="${club.name}"
+              ${joined ? "disabled style='background:#aaa; cursor:not-allowed;'" : ""}
+            >
+              ${joined ? "Joined ✓" : "Join Club"}
+            </button>
+          </div>
+        `;
+      });
+
+      document.querySelectorAll(".join-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const clubName = btn.dataset.club;
+          const joined = auth.joinClubByName(clubName);
+
+          if (joined) {
+            btn.innerText = "Joined ✓";
+            btn.disabled = true;
+            btn.style.background = "#888";
+          }
+        });
+      });
+    }
+
+    renderClubs();
+  </script>
+
+</body>
+</html>

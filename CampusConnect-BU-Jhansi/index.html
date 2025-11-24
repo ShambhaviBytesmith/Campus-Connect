@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CampusConnect - Bundelkhand University Jhansi</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/919794275220" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="logo">CampusConnect</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="clubs/index.html">Clubs</a></li>
+      <li><a href="events/index.html">Events</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><button id="darkModeToggle" class="btn-ghost">Dark</button></li>
+      <li id="authSection" style="margin-left:auto;">
+        <span id="guestLinks">
+          <a href="auth/login.html">Login</a> |
+          <a href="auth/signup.html">Signup</a>
+        </span>
+        <span id="userLinks" style="display:none; color:#4ecdc4; font-weight:600;">
+          <a href="profile.html" id="userNameLink">Profile</a> |
+          <a href="#" id="logoutBtn" style="color:#ff6b6b;">Logout</a>
+        </span>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <h1 class="typing">Discover. Join. Belong.</h1>
+      <p>One Platform • 50+ Clubs • 100+ Events at Bundelkhand University Jhansi</p>
+      <div class="hero-buttons">
+        <a href="clubs/index.html" class="btn-primary">Explore Clubs</a>
+        <a href="events/index.html" class="btn-secondary">Upcoming Events</a>
+      </div>
+    </div>
+   
+  </header>
+
+  <!-- Spotlight / Featured -->
+  <section class="spotlight">
+    <h2>Featured Clubs</h2>
+    <div class="carousel" id="carousel"></div>
+  </section>
+
+  <!-- Dashboard (visible after login) -->
+  <section id="userDashboard" class="dashboard" aria-live="polite" style="display:none;">
+    <h2>Welcome back, <span id="dashboardName"></span>!</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Joined Clubs</h3>
+        <p id="joinedClubsCount">0</p>
+      </div>
+      <div class="card">
+        <h3>Registered Events</h3>
+        <p id="joinedEventsCount">0</p>
+      </div>
+      <div class="card">
+        <h3>Recommended for you</h3>
+        <div id="recommendedClubs" class="mini-row"></div>
+      </div>
+    </div>
+    <a class="btn-primary" href="profile.html">Go to My Profile →</a>
+  </section>
+
+  <footer class="site-footer">
+
+  <!-- Alumni Testimonials moved here -->
+  <div class="hero-testimonials">
+    <div class="testi-card" tabindex="0">
+      <p class="quote">“I learned leadership by organizing a hackathon with TechNova.”</p>
+      <p class="by">— Rahul, Alumni</p>
+    </div>
+    <div class="testi-card" tabindex="0">
+      <p class="quote">“Dance Club helped me get on stage confidently.”</p>
+      <p class="by">— Meera, Student</p>
+    </div>
+    <div class="testi-card" tabindex="0">
+      <p class="quote">“Joining Sports Club taught me discipline and teamwork.”</p>
+      <p class="by">— Arjun, Student</p>
+    </div>
+  </div>
+
+  <p>Made with ❤️ by Hack Elite — Bundelkhand University, Jhansi</p>
+</footer>
+
+
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/carousel.js"></script>
+</body>
+</html>

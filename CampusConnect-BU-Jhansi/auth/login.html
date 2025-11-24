@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – CampusConnect</title>
+
+  <link rel="stylesheet" href="auth.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="auth-container">
+  <div class="auth-card">
+
+    <h2>Welcome Back 👋</h2>
+    <p class="subtitle">Login to continue</p>
+
+    <form id="loginForm">
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" required />
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" required />
+      </div>
+
+      <button type="submit" class="auth-btn">Login</button>
+      <p class="switch-link">
+        Don’t have an account? <a href="signup.html">Signup</a>
+      </p>
+    </form>
+
+  </div>
+</div>
+
+<script src="auth.js"></script>
+
+<script>
+  const form = document.getElementById("loginForm");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value.trim();
+
+    try {
+      const user = auth.loginHandler(email, password);
+      alert("Login Successful! Welcome " + user.name);
+
+      window.location.href = "../index.html"; // redirect to home
+    } 
+    catch (err) {
+      alert(err.message);
+    }
+  });
+</script>
+
+</body>
+</html>

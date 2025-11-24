@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Club Details — CampusConnect</title>
+
+  <link href="../assets/css/style.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">CampusConnect</div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="index.html">Clubs</a></li>
+      <li><a href="../events/index.html">Events</a></li>
+
+      <li id="authSection">
+        <span id="guestLinks">
+          <a href="../auth/login.html">Login</a> |
+          <a href="../auth/signup.html">Signup</a>
+        </span>
+        <span id="userLinks" style="display:none;">
+          <a href="../profile.html" id="userNameLink">Profile</a> |
+          <a href="#" id="logoutBtn" style="color:#ff6b6b;">Logout</a>
+        </span>
+      </li>
+    </ul>
+  </nav>
+
+  <section class="club-detail-section">
+    <div class="club-detail-container">
+      <img id="clubImage" class="club-banner" alt="Club Image">
+
+      <h1 id="clubName"></h1>
+      <p id="clubDesc" class="club-desc"></p>
+
+      <button id="joinClubBtn" class="btn-primary" style="margin-top:15px;">
+        Join Club
+      </button>
+
+      <h2>Activities & Highlights</h2>
+      <ul id="clubHighlights"></ul>
+    </div>
+  </section>
+
+  <script src="../assets/js/auth.js"></script>
+
+  <script>
+    // Club Data Bank
+    const clubData = {
+      technova: {
+        name: "TechNova Club",
+        img: "../assets/img/technova.jpg",
+        desc: "A club for coders, innovators, and tech explorers.",
+        highlights: [
+          "Hackathons & coding challenges",
+          "Robotics & AI workshops",
+          "Project building & competitions"
+        ]
+      },
+      dance: {
+        name: "Dance Club",
+        img: "../assets/img/dance.jpg",
+        desc: "Express your passion with rhythm, beats, and choreography.",
+        highlights: [
+          "Stage performances",
+          "Workshops and training",
+          "Annual cultural festivals"
+        ]
+      },
+      sports: {
+        name: "Sports Club",
+        img: "../assets/img/sports.jpg",
+        desc: "For athletes and sports lovers who enjoy competition.",
+        highlights: [
+          "Cricket & Football tournaments",
+          "Athletics training",
+          "Inter-college sports events"
+        ]
+      }
+    };
+
+    // Read URL Query ?club=name
+    const urlParams = new URLSearchParams(window.location.search);
+    const clubKey = urlParams.get("club");
+
+    const club = clubData[clubKey];
+
+    if (!club) {
+      document.body.innerHTML = "<h2 style='padding:40px;'>Club not found!</h2>";
+    } else {
+      document.getElementById("clubName").innerText = club.name;
+      document.getElementById("clubImage").src = club.img;
+      document.getElementById("clubDesc").innerText = club.desc;
+
+      // Add highlights
+      const highlightEl = document.getElementById("clubHighlights");
+      club.highlights.forEach(h => {
+        highlightEl.innerHTML += `<li>${h}</li>`;
+      });
+
+      // Join Button Logic
+      const joinBtn = document.getElementById("joinClubBtn");
+      const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+      if (currentUser?.joinedClubs?.includes(club.name)) {
+        joinBtn.innerText = "Already Joined ✓";
+        joinBtn.disabled = true;
+        joinBtn.style.background = "#888";
+      }
+
+      joinBtn.addEventListener("click", () => {
+        const result = auth.joinClubByName(club.name);
+        if (result) {
+          joinBtn.innerText = "Joined ✓";
+          joinBtn.disabled = true;
+          joinBtn.style.background = "#888";
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | CampusConnect - BU Jhansi</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+  <div class="logo">CampusConnect</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="clubs/index.html">Clubs</a></li>
+    <li><a href="events/index.html">Events</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><button id="darkModeToggle">Dark</button></li>
+    
+    <!-- Login/Logout Section -->
+    <li id="authSection" style="margin-left: auto;">
+      <span id="guestLinks">
+        <a href="auth/login.html">Login</a> | 
+        <a href="auth/signup.html">Signup</a>
+      </span>
+      <span id="userLinks" style="display:none; color:#4ecdc4; font-weight:600;">
+        <a href="profile.html" id="userNameLink">Profile</a> | 
+        <a href="#" onclick="logout()" style="color:#ff6b6b;">Logout</a>
+      </span>
+    </li>
+  </ul>
+</nav>
+
+  <section class="page-hero" style="padding: 10rem 5% 5rem; text-align:center;">
+    <h1 style="font-size:4.5rem;">About CampusConnect</h1>
+    <p style="font-size:1.5rem; max-width:900px; margin:2rem auto;">
+      One Platform to Connect Every Student with Every Club & Event at <strong>Bundelkhand University, Jhansi</strong>
+    </p>
+  </section>
+
+  <div style="padding: 3rem 10%; line-height: 2; max-width: 1000px; margin: 0 auto;">
+    <h2 style="text-align:center; margin-bottom:2rem;">Our Mission</h2>
+    <p style="font-size:1.3rem; text-align:center;">
+      To make campus life easier — no more running around asking “Kaunsa club kaisa hai?” or “Event kab hai?”  
+      <strong>CampusConnect</strong> brings everything in one beautiful place.
+    </p>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:2rem; margin:4rem 0;">
+      <div style="background:rgba(255,255,255,0.15); padding:2rem; border-radius:20px; text-align:center;">
+        <h3>50+ Clubs</h3>
+        <p>Technical • Cultural • Sports • Literary • Social Service</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.15); padding:2rem; border-radius:20px; text-align:center;">
+        <h3>100+ Events</h3>
+        <p>Live countdown • Venue • Registration</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.15); padding:2rem; border-radius:20px; text-align:center;">
+        <h3>Made for Students</h3>
+        <p>By students, for students of BU Jhansi ❤️</p>
+      </div>
+    </div>
+
+    <h2 style="text-align:center; margin:3rem 0 1rem;">Created By</h2>
+    <p style="text-align:center; font-size:2.5rem; font-weight:800; 
+          background:linear-gradient(45deg,#ff6b6b,#4ecdc4);
+          -webkit-background-clip:text; background-clip:text;
+          -webkit-text-fill-color:transparent; text-fill-color:transparent;">
+  Shambhavi Singh
+</p>
+    <p style="text-align:center; font-size:1.2rem;">Bundelkhand University, Jhansi</p>
+  </div>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
